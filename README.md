@@ -4,19 +4,15 @@
 ![GitHub release (latest by SemVer including pre-releases)](https://img.shields.io/github/downloads-pre/KingMichaelPark/age.nvim/0.2.0/total)
 ![LuaRocks](https://img.shields.io/luarocks/v/KingMichaelPark/age.nvim)
 
-A simply utility for loading encrypted secrets from an
-[age](https://github.com/FiloSottile/age) encrypted file.
+A simply utility for loading encrypted secrets from an [age](https://github.com/FiloSottile/age) encrypted file.
 
-This utility can be required by other plugins as a dependency to load a secret
-from your dotfiles to pass to a plugin.
+This utility can be required by other plugins as a dependency to load a secret from your dotfiles to pass to a plugin.
 
-For example, the [llm.nvim](https://github.com/huggingface/llm.nvim) plugin
-requires an API key. For those people who keep their dotfiles public but want
-to load an API key for its setup.
+For example, the [llm.nvim](https://github.com/huggingface/llm.nvim) plugin requires an API key. For those people who
+keep their dotfiles public but want to load an API key for its setup.
 
-I take no responsibility for leaked passwords or API keys. It is **on you** to
-decide what age is, this approach, and making sure to not commit your identity
-keys. Inspired by [pass](https://www.passwordstore.org/) and
+I take no responsibility for leaked passwords or API keys. It is **on you** to decide what age is, this approach, and
+making sure to not commit your identity keys. Inspired by [pass](https://www.passwordstore.org/) and
 [passage](https://github.com/FiloSottile/passage/blob/main/INSTALL)
 
 ## Requirements
@@ -33,10 +29,10 @@ cd ~/.age
 age-keygen -o identity.txt
 ```
 
-The contents of this `identity.txt` file will look like this (Taken from the
-tests directory in this project for example).
+The contents of this `identity.txt` file will look like this (Taken from the tests directory in this project for
+example).
 
-```
+```text
 # created: 2023-10-14T17:25:45+01:00
 # public key: age1kk84zfvr4whsfdmrg2hk8pf7l3v705a8x9k5khuh0lmtrnuaz4gqnwty3q
 AGE-SECRET-KEY-1USUPGW9GDQAQEHM8X3JKQSJMN7YY5T26PXWFHWMRR4Y9TDAHMA5SJDRUUJ
@@ -99,8 +95,7 @@ return {
 
 #### Installation via vim.pack.add
 
-For users who prefer using Neovim's built-in package management features
-(available in Neovim 0.12+).
+For users who prefer using Neovim's built-in package management features (available in Neovim 0.12+).
 
 ```lua
 vim.pack.add({
@@ -120,8 +115,8 @@ vim.env.OPENAI_API_KEY = require('age').get(secret, identity)
 
 ## Usage
 
-At the moment there are 4 options for decryption, I have added SOPs decrypt as
-an option for `json` only as there is a built-in json decoder in neovim.
+At the moment there are 4 options for decryption, including SOPS decryption for `json`, `yaml`, and other structured
+SOPS formats (decrypted as JSON for Neovim's built-in JSON decoder).
 
 ```lua
 local age = require('age')
@@ -142,13 +137,13 @@ age.from_json(
     "identity.txt" -- Your private age key
 )
 
--- Returns a table
+-- Returns a table (supports JSON, YAML, etc.)
 age.from_sops("tests/sops_api_keys.json")
--- SOPs uses a special path so you don't need to pass your identity
-
--- Encrypts the current visual selection
--- Prompts for confirmation and recipients (comma separated public keys)
-age.encrypt()
+-- or
+age.from_sops("tests/sops_api_keys.yaml")
+-- SOPS uses its default key path or SOPS_AGE_KEY_FILE if set.
+-- Decrypted SOPS results are cached in memory per file (invalidated on file change);
+-- call age.clear_cache() to clear the cache manually.
 ```
 
 ## Running Tests

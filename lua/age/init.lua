@@ -10,6 +10,7 @@ M.list = utils.list
 M.from_json = utils.from_json
 M.from_sops = utils.from_sops
 M.encrypt = encrypt.encrypt
+M.clear_cache = utils.clear_cache
 
 --- Initializes the age plugin with the given configuration
 --- @param spec table|string The specification for age configuration. Can be either a table with a spec field or a direct spec value
@@ -24,9 +25,12 @@ function M.setup(spec, opts)
     end
 
     -- Ensure age is executable
-    if vim.fn.executable('age') == 0 then
-        return vim.notify("Age requires age to be installed and executable", vim.log.levels.ERROR,
-            { title = "age.nvim" })
+    if vim.fn.executable("age") == 0 then
+        return vim.notify(
+            "Age requires age to be installed and executable",
+            vim.log.levels.ERROR,
+            { title = "age.nvim" }
+        )
     end
 end
 

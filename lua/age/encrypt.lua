@@ -11,11 +11,13 @@ local function get_visual_selection()
     local s_end = vim.fn.getpos("'>")
     local lines = vim.api.nvim_buf_get_lines(0, s_start[2] - 1, s_end[2], false)
 
-    if #lines == 0 then return nil end
+    if #lines == 0 then
+        return nil
+    end
 
     local mode = vim.fn.visualmode()
 
-    if mode == 'v' then
+    if mode == "v" then
         local start_col = s_start[3]
         local end_col = s_end[3]
 
@@ -50,7 +52,7 @@ local function input_window(prompt, callback)
         style = "minimal",
         border = "rounded",
         title = prompt,
-        title_pos = "center"
+        title_pos = "center",
     }
 
     local win = vim.api.nvim_open_win(buf, true, opts)
@@ -80,7 +82,6 @@ local function input_window(prompt, callback)
     vim.keymap.set("n", "q", on_cancel, { buffer = buf, noremap = true, silent = true })
 end
 
-
 --- Encrypt the current visual selection using age.
 ---
 --- Prompts for confirmation and recipients, then replaces the selected text
@@ -91,8 +92,8 @@ function M.encrypt()
     -- 1. Get Visual Selection
     -- We need to exit visual mode to update the '< and '> marks
     local mode = vim.api.nvim_get_mode().mode
-    if mode == 'v' or mode == 'V' or mode == "\22" then
-        vim.cmd('normal! \27') -- Exit visual mode
+    if mode == "v" or mode == "V" or mode == "\22" then
+        vim.cmd("normal! \27") -- Exit visual mode
     end
 
     local text, s_start, s_end, vmode = get_visual_selection()
@@ -146,10 +147,13 @@ function M.encrypt()
 
                 -- 5. Replace Selection
                 vim.schedule(function()
-                    if not s_start or not s_end then return end
+                    if not s_start or not s_end then
+                        return
+                    end
                     local lines = vim.split(encrypted_text, "\n")
-                    if lines[#lines] == "" then table.remove(lines) end -- Trim last empty line if split created it
-
+                    if lines[#lines] == "" then
+                        table.remove(lines)
+                    end -- Trim last empty line if split created it
 
                     local start_row = s_start[2] - 1
                     local start_col = s_start[3] - 1
@@ -157,13 +161,13 @@ function M.encrypt()
 
                     local end_col = s_end[3]
 
-                    if vmode == 'V' then
+                    if vmode == "V" then
                         vim.api.nvim_buf_set_lines(0, start_row, end_row + 1, false, lines)
                     else
                         vim.api.nvim_buf_set_text(0, start_row, start_col, end_row, end_col, lines)
                     end
                 end)
-            end
+            end,
         }
 
         if vim.system then
