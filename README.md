@@ -1,7 +1,7 @@
 # age.nvim
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
-![GitHub release (latest by SemVer including pre-releases)](https://img.shields.io/github/downloads-pre/KingMichaelPark/age.nvim/0.3.0/total)
+[![GitHub Tag](https://img.shields.io/github/v/tag/KingMichaelPark/age.nvim)](https://github.com/KingMichaelPark/age.nvim/tags)
 
 A simply utility for loading encrypted secrets from an [age](https://github.com/FiloSottile/age) encrypted file.
 
