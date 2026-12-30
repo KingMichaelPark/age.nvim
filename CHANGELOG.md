@@ -1,3 +1,9 @@
+## 0.3.0 (2026-12-30)
+
+### Feat
+
+- support multiple styles of sops encrypted files
+
 ## 0.2.0 (2026-02-10)
 
 ### Feat
