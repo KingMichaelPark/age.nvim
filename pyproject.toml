@@ -1,7 +1,7 @@
 [project]
 name = "age-nvim"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simply here so I can bump releases easily"
 readme = "README.md"
 authors = [
     { name = "Michael Park", email = "me@mhpark.me" }
